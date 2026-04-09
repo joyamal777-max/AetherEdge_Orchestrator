@@ -1,0 +1,51 @@
+
+# Dockerfile for AetherEdge Services
+FROM python:3.9-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+CMD ["python", "cloud_backend.py"]
+
+---
+# Kubernetes Deployment (k8s.yaml)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aetheredge-cloud
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: aetheredge-cloud
+  template:
+    metadata:
+      labels:
+        app: aetheredge-cloud
+    spec:
+      containers:
+      - name: cloud-plane
+        image: aetheredge/cloud:latest
+        ports:
+        - containerPort: 8000
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aetheredge-service
+spec:
+  selector:
+    app: aetheredge-cloud
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: LoadBalancer

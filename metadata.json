@@ -1,0 +1,5 @@
+{
+  "name": "AetherEdge AI Orchestrator",
+  "description": "A next-generation cloud-native framework for distributed AI inference across edge, fog, and cloud nodes with intelligent routing and self-healing capabilities.",
+  "requestFramePermissions": []
+}
